@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Builders - Pakistan's Premier Real Estate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff6b00;
+            --secondary: #2c3e50;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #7f8c8d;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background-color: #f8f8f8;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0 12px;
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-buttons a {
+            text-decoration: none;
+            margin-left: 15px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .login-btn:hover {
+            background-color: rgba(255, 107, 0, 0.1);
+        }
+
+        .signup-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .signup-btn:hover {
+            background-color: #e55d00;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1073&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .search-box input, .search-box select {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .search-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: #e55d00;
+        }
+
+        /* Property Listings */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+            margin: 15px auto;
+        }
+
+        .property-listings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .property-card:hover .property-img {
+            transform: scale(1.05);
+        }
+
+        .property-details {
+            padding: 20px;
+        }
+
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .property-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .property-location {
+            color: var(--gray);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .property-location i {
+            margin-right: 5px;
+        }
+
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            color: var(--gray);
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+        }
+
+        .feature i {
+            margin-right: 5px;
+        }
+
+        /* Categories Section */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .category-title {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .category-count {
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+            min-height: 70vh;
+            padding: 30px 0;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        /* Property Calculator */
+        .calculator-container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .calculator-header h2 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .calculator-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .calculator-card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .calculator-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .calculator-detail {
+            margin-bottom: 8px;
+        }
+
+        .calculator-detail strong {
+            color: var(--primary);
+        }
+
+        .calculator-form {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #e55d00;
+        }
+
+        .calculator-results {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 2px solid var(--primary);
+            display: none;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #1a252f;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input, .search-box select {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+
+            .property-listings {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="header-container">
+                    <div class="contact-info">
+                        <span><i class="fas fa-phone"></i> +92 302 5377776</span>
+                    </div>
+                    <div class="auth-buttons">
+                        <a class="login-btn" onclick="openModal('login')">Login</a>
+                        <a class="signup-btn" onclick="openModal('signup')">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="header-container">
+                <a href="#" class="logo">Top<span>Builders</span></a>
+                <ul class="nav-links">
+                    <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('buy')">Buy</a></li>
+                    <li><a href="#" onclick="showPage('rent')">Rent</a></li>
+                    <li><a href="#" onclick="showPage('commercial')">Commercial</a></li>
+                    <li><a href="#" onclick="showPage('projects')">Projects</a></li>
+                    <li><a href="#" onclick="showPage('calculator')">Calculator</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page-content active-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Find Your Dream Property</h1>
+                <p>Search from thousands of properties for sale and rent in Pakistan</p>
+                <div class="search-box">
+                    <input type="text" id="searchLocation" placeholder="Enter location...">
+                    <select id="searchType">
+                        <option value="sale">For Sale</option>
+                        <option value="rent">For Rent</option>
+                    </select>
+                    <select id="searchCategory">
+                        <option value="residential">Residential</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="plot">Plot</option>
+                    </select>
+                    <button class="search-btn" onclick="performSearch()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Properties -->
+        <section class="container">
+            <h2 class="section-title">Featured Properties</h2>
+            <div class="property-listings">
+                <div class="property-card" onclick="showPropertyDetail('property1')">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Property" class="property-img">
+                    <div class="property-details">
+                        <div class="property-price">PKR 85 Lakh</div>
+                        <h3 class="property-title">Modern Apartment in DHA</h3>
+                        <div class="property-location">
+                            <i class="fas fa-map-marker-alt"></i> DHA Phase 5, Karachi
+                        </div>
+                        <div class="property-features">
+                            <div class="feature"><i class="fas fa-bed"></i> 3 Beds</div>
+                            <div class="feature"><i class="fas fa-bath"></i> 2 Baths</div>
+                            <div class="feature"><i class="fas fa-vector-square"></i> 1800 Sq.Ft</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-card" onclick="showPropertyDetail('property2')">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" alt="Property" class="property-img">
+                    <div class="property-details">
+                        <div class="property-price">PKR 1.2 Crore</div>
+                        <h3 class="property-title">Luxury House in Islamabad</h3>
+                        <div class="property-location">
+                            <i class="fas fa-map-marker-alt"></i> F-7, Islamabad
+                        </div>
+                        <div class="property-features">
+                            <div class="feature"><i class="fas fa-bed"></i> 4 Beds</div>
+                            <div class="feature"><i class="fas fa-bath"></i> 3 Baths</div>
+                            <div class="feature"><i class="fas fa-vector-square"></i> 2500 Sq.Ft</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-card" onclick="showPropertyDetail('property3')">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1175&q=80" alt="Property" class="property-img">
+                    <div class="property-details">
+                        <div class="property-price">PKR 60 Lakh</div>
+                        <h3 class="property-title">Commercial Plot in Lahore</h3>
+                        <div class="property-location">
+                            <i class="fas fa-map-marker-alt"></i> Johar Town, Lahore
+                        </div>
+                        <div class="property-features">
+                            <div class="feature"><i class="fas fa-vector-square"></i> 500 Sq.Yd</div>
+                            <div class="feature"><i class="fas fa-road"></i> Main Boulevard</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="container">
+            <h2 class="section-title">Browse By Category</h2>
+            <div class="categories">
+                <div class="category-card" onclick="filterByCategory('houses')">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="category-title">Houses</h3>
+                    <div class="category-count">12,345 Properties</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('apartments')">
+                    <div class="category-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="category-title">Apartments</h3>
+                    <div class="category-count">8,765 Properties</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('commercial')">
+                    <div class="category-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <h3 class="category-title">Commercial</h3>
+                    <div class="category-count">5,432 Properties</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('plots')">
+                    <div class="category-icon">
+                        <i class="fas fa-vector-square"></i>
+                    </div>
+                    <h3 class="category-title">Plots</h3>
+                    <div class="category-count">9,876 Properties</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Property Calculator Page -->
+    <div id="calculator" class="page-content">
+        <div class="container">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </button>
+            
+            <div class="calculator-container">
+                <div class="calculator-header">
+                    <h2>Property Investment Calculator</h2>
+                    <p>Calculate your investment with our pre-defined property categories</p>
+                </div>
+
+                <div class="calculator-grid">
+                    <div class="calculator-card" onclick="selectCategory(1)">
+                        <h3>Category 1: 2 Bed Apartment</h3>
+                        <div class="calculator-details">
+                            <div class="calculator-detail"><strong>Size:</strong> 616 sq ft</div>
+                            <div class="calculator-detail"><strong>Rate:</strong> PKR 12,000/sq ft</div>
+                            <div class="calculator-detail"><strong>Total Price:</strong> PKR 73,92,000</div>
+                            <div class="calculator-detail"><strong>Down Payment:</strong> PKR 18,48,000</div>
+                        </div>
+                    </div>
+
+                    <div class="calculator-card" onclick="selectCategory(2)">
+                        <h3>Category 2: 2 Bed Apartment</h3>
+                        <div class="calculator-details">
+                            <div class="calculator-detail"><strong>Size:</strong> 627 sq ft</div>
+                            <div class="calculator-detail"><strong>Rate:</strong> PKR 12,000/sq ft</div>
+                            <div class="calculator-detail"><strong>Total Price:</strong> PKR 75,24,000</div>
+                            <div class="calculator-detail"><strong>Down Payment:</strong> PKR 18,81,000</div>
+                        </div>
+                    </div>
+
+                    <div class="calculator-card" onclick="selectCategory(3)">
+                        <h3>Category 3: 2 Bed Apartment</h3>
+                        <div class="calculator-details">
+                            <div class="calculator-detail"><strong>Size:</strong> 656 sq ft</div>
+                            <div class="calculator-detail"><strong>Rate:</strong> PKR 12,000/sq ft</div>
+                            <div class="calculator-detail"><strong>Total Price:</strong> PKR 78,72,000</div>
+                            <div class="calculator-detail"><strong>Down Payment:</strong> PKR 19,68,000</div>
+                        </div>
+                    </div>
+
+                    <div class="calculator-card" onclick="selectCategory(4)">
+                        <h3>Category 4: 2 Bed Apartment</h3>
+                        <div class="calculator-details">
+                            <div class="calculator-detail"><strong>Size:</strong> 767 sq ft</div>
+                            <div class="calculator-detail"><strong>Rate:</strong> PKR 12,000/sq ft</div>
+                            <div class="calculator-detail"><strong>Total Price:</strong> PKR 92,00,000</div>
+                            <div class="calculator-detail"><strong>Down Payment:</strong> PKR 23,00,000</div>
+                        </div>
+                    </div>
+
+                    <div class="calculator-card" onclick="selectCategory(5)">
+                        <h3>Category 5: 1 Bed Apartment</h3>
+                        <div class="calculator-details">
+                            <div class="calculator-detail"><strong>Size:</strong> 464 sq ft</div>
+                            <div class="calculator-detail"><strong>Rate:</strong> PKR 12,000/sq ft</div>
+                            <div class="calculator-detail"><strong>Total Price:</strong> PKR 55,68,000</div>
+                            <div class="calculator-detail"><strong>Down Payment:</strong> PKR 13,92,000</div>
+                        </div>
+                    </div>
+
+                    <div class="calculator-card" onclick="selectCategory(6)">
+                        <h3>Category 6: 1 Bed Apartment</h3>
+                        <div class="calculator-details">
+                            <div class="calculator-detail"><strong>Size:</strong> 342 sq ft</div>
+                            <div class="calculator-detail"><strong>Rate:</strong> PKR 12,000/sq ft</div>
+                            <div class="calculator-detail"><strong>Total Price:</strong> PKR 41,00,000</div>
+                            <div class="calculator-detail"><strong>Down Payment:</strong> PKR 10,25,000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calculator-form">
+                    <h3>Custom Calculation</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="size">Property Size (sq ft)</label>
+                            <input type="number" id="size" placeholder="Enter size in sq ft">
+                        </div>
+                        <div class="form-group">
+                            <label for="rate">Rate per sq ft (PKR)</label>
+                            <input type="number" id="rate" placeholder="Enter rate per sq ft" value="12000">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="downPayment">Down Payment (%)</label>
+                            <input type="number" id="downPayment" placeholder="Enter down payment %" value="25">
+                        </div>
+                        <div class="form-group">
+                            <label for="installments">Number of Quarterly Installments</label>
+                            <input type="number" id="installments" placeholder="Enter number of installments" value="8">
+                        </div>
+                    </div>
+                    <button class="submit-btn" onclick="calculateCustom()">Calculate Payment Plan</button>
+                </div>
+
+                <div class="calculator-results" id="results">
+                    <h3>Payment Plan</h3>
+                    <div class="result-item">
+                        <span>Total Property Price:</span>
+                        <span id="result-total">PKR 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Down Payment (25%):</span>
+                        <span id="result-down">PKR 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Quarterly Installments (8):</span>
+                        <span id="result-installment">PKR 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Final Payment (25%):</span>
+                        <span id="result-final">PKR 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Top Builders</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Popular Cities</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Karachi</a></li>
+                        <li><a href="#">Lahore</a></li>
+                        <li><a href="#">Islamabad</a></li>
+                        <li><a href="#">Rawalpindi</a></li>
+                        <li><a href="#">Faisalabad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p style="margin-top: 15px;"><i class="fas fa-phone"></i> +92 302 5377776</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Top Builders. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Property categories data
+        const categories = {
+            1: { size: 616, rate: 12000, name: "2 Bed Apartment" },
+            2: { size: 627, rate: 12000, name: "2 Bed Apartment" },
+            3: { size: 656, rate: 12000, name: "2 Bed Apartment" },
+            4: { size: 767, rate: 12000, name: "2 Bed Apartment" },
+            5: { size: 464, rate: 12000, name: "1 Bed Apartment" },
+            6: { size: 342, rate: 12000, name: "1 Bed Apartment" }
+        };
+
+        // Function to show the selected page and hide others
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active-page');
+            
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            if (pageId !== 'property-detail') {
+                const activeLink = document.querySelector(`.nav-links a[onclick*="${pageId}"]`);
+                if (activeLink) activeLink.classList.add('active');
+            }
+        }
+
+        // Select category for calculator
+        function selectCategory(categoryId) {
+            const category = categories[categoryId];
+            if (!category) return;
+            
+            document.getElementById('size').value = category.size;
+            document.getElementById('rate').value = category.rate;
+            
+            calculateCustom();
+        }
+
+        // Calculate custom payment plan
+        function calculateCustom() {
+            const size = parseFloat(document.getElementById('size').value);
+            const rate = parseFloat(document.getElementById('rate').value);
+            const downPaymentPercent = parseFloat(document.getElementById('downPayment').value);
+            const installments = parseInt(document.getElementById('installments').value);
+            
+            if (!size || !rate || !downPaymentPercent || !installments) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const totalPrice = size * rate;
+            const downPayment = (totalPrice * downPaymentPercent) / 100;
+            const remainingAmount = totalPrice - downPayment;
+            const quarterlyInstallment = remainingAmount / installments;
+            const finalPayment = downPayment; // 25% final payment
+            
+            // Format numbers with commas
+            const formatNumber = (num) => {
+                return 'PKR ' + num.toLocaleString('en-PK');
+            };
+            
+            // Display results
+            document.getElementById('result-total').textContent = formatNumber(totalPrice);
+            document.getElementById('result-down').textContent = formatNumber(downPayment);
+            document.getElementById('result-installment').textContent = formatNumber(quarterlyInstallment);
+            document.getElementById('result-final').textContent = formatNumber(finalPayment);
+            
+            document.getElementById('results').style.display = 'block';
+        }
+
+        // Search functionality
+        function performSearch() {
+            const location = document.getElementById('searchLocation').value;
+            const type = document.getElementById('searchType').value;
+            const category = document.getElementById('searchCategory').value;
+            
+            if (location.trim() === '') {
+                alert('Please enter a location to search');
+                return;
+            }
+            
+            alert(`Searching for ${type} ${category} properties in ${location}`);
+        }
+
+        // Category filtering
+        function filterByCategory(category) {
+            alert(`Filtering by ${category} category`);
+        }
+
+        // Property detail function
+        function showPropertyDetail(propertyId) {
+            alert(`Showing details for property ${propertyId}`);
+        }
+
+        // Modal functions
+        function openModal(type) {
+            alert(`${type} modal would open here`);
+        }
+
+        // Initialize the page with home content
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+            
+            // Add event listener for Enter key in search
+            document.getElementById('searchLocation').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
